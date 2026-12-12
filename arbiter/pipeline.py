@@ -67,7 +67,7 @@ class Arbiter:
         for attempt in range(self.retries + 1):
             try:
                 return critic(item)
-            except Exception as e:           # a critic's failure must not sink the verdict
+            except Exception as e:           # a critic's failure must not sink the verdict  # noqa: BLE001
                 error = f"{type(e).__name__}: {e}"
                 if attempt < self.retries:
                     time.sleep(0.1 * 2 ** attempt)
